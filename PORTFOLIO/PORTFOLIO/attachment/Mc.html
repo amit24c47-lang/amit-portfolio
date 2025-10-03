@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Medical Diagnosis</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  h1 {
+    color: #007BFF;
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin: 15px 0 5px;
+    font-weight: bold;
+  }
+  select, input[type="number"] {
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+  }
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007BFF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  #result {
+    margin-top: 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #28a745;
+  }
+  footer {
+    margin-top: 40px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>AI-Powered Medical Diagnosis</h1>
+  <p>Fill the symptoms and get a possible diagnosis.</p>
+  
+  <label for="fever">Fever (°C):</label>
+  <input type="number" id="fever" placeholder="e.g., 38.5" step="0.1">
+
+  <label for="cough">Cough Severity:</label>
+  <select id="cough">
+    <option value="none">None</option>
+    <option value="mild">Mild</option>
+    <option value="severe">Severe</option>
+  </select>
+
+  <label for="fatigue">Fatigue:</label>
+  <select id="fatigue">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+  </select>
+
+  <label for="headache">Headache:</label>
+  <select id="headache">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+  </select>
+
+  <button onclick="diagnose()">Get Diagnosis</button>
+
+  <div id="result"></div>
+</div>
+
+<footer>
+  &copy; 2025 Made by Amit Barik
+</footer>
+
+<script>
+  function diagnose() {
+    const fever = parseFloat(document.getElementById('fever').value);
+    const cough = document.getElementById('cough').value;
+    const fatigue = document.getElementById('fatigue').value;
+    const headache = document.getElementById('headache').value;
+    let diagnosis = "Unable to determine. Please consult a doctor.";
+
+    // Simple rule-based logic to simulate AI diagnosis
+    if(fever >= 38 && cough === "severe" && fatigue === "yes") {
+      diagnosis = "Possible COVID-19 infection. Please get tested.";
+    } else if(fever >= 37.5 && cough === "mild" && headache === "yes") {
+      diagnosis = "You may have the Flu.";
+    } else if(fever < 37.5 && cough === "none" && fatigue === "no") {
+      diagnosis = "You are likely healthy.";
+    } else if(fever >= 38 && headache === "yes") {
+      diagnosis = "Possible infection. Consult a doctor.";
+    }
+
+    document.getElementById('result').innerText = diagnosis;
+  }
+</script>
+
+</body>
+</html>

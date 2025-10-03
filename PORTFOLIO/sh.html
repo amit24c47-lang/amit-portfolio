@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Home Automation System</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #e0f7fa;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  h1 {
+    color: #00796b;
+    margin-bottom: 20px;
+  }
+  .device {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f8e9;
+    margin: 15px 0;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+  .device h3 {
+    margin: 0;
+    color: #388e3c;
+  }
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+  }
+  .switch input {display:none;}
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top:0; left:0; right:0; bottom:0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 34px;
+  }
+  .slider:before {
+    position: absolute;
+    content:"";
+    height: 26px;
+    width: 26px;
+    left:4px;
+    bottom:4px;
+    background-color:white;
+    transition:0.4s;
+    border-radius:50%;
+  }
+  input:checked + .slider {
+    background-color: #00796b;
+  }
+  input:checked + .slider:before {
+    transform: translateX(26px);
+  }
+  #log {
+    margin-top: 30px;
+    text-align: left;
+    background: #e0f2f1;
+    padding: 15px;
+    border-radius: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  footer {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Smart Home Automation System</h1>
+  
+  <div class="device">
+    <h3>Living Room Light</h3>
+    <label class="switch">
+      <input type="checkbox" id="light">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="device">
+    <h3>Air Conditioner</h3>
+    <label class="switch">
+      <input type="checkbox" id="ac">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="device">
+    <h3>Ceiling Fan</h3>
+    <label class="switch">
+      <input type="checkbox" id="fan">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="device">
+    <h3>Security Alarm</h3>
+    <label class="switch">
+      <input type="checkbox" id="alarm">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div id="log">
+    <strong>Activity Log:</strong>
+    <ul id="activityList"></ul>
+  </div>
+</div>
+
+<footer>
+  &copy; 2025 Made by Amit Barik
+</footer>
+
+<script>
+  // --- JS Code ---
+  const devices = ['light','ac','fan','alarm'];
+  const activityList = document.getElementById('activityList');
+
+  devices.forEach(id => {
+    const device = document.getElementById(id);
+    device.addEventListener('change', () => {
+      const status = device.checked ? "ON" : "OFF";
+      const time = new Date().toLocaleTimeString();
+      const li = document.createElement('li');
+      li.textContent = `${time}: ${id.charAt(0).toUpperCase() + id.slice(1)} turned ${status}`;
+      activityList.prepend(li);
+    });
+  });
+</script>
+
+</body>
+</html>
